@@ -10,6 +10,7 @@ SELF_PATH="backend/Build/update.sh"
 
 FILES="
 backend/Build/docker-compose.yml
+backend/PostgreSQL/init.sql
 "
 
 KEEP_FILES="
