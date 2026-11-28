@@ -1,6 +1,5 @@
 #!/bin/sh
 set -eu
-umask 077
 
 REPO="Kamiloso/LangScanApp"
 BRANCH="production"
