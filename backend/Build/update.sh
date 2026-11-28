@@ -1,5 +1,6 @@
 #!/bin/sh
 set -eu
+umask 077
 
 REPO="Kamiloso/LangScanApp"
 BRANCH="production"
@@ -53,6 +54,7 @@ self_update() {
 
 download_file() {
     src_path="$1"
+    file_mode="$2"
     dest_path=$(basename -- "$src_path")
     tmp_file=$(mktemp "${dest_path}.XXXXXX")
 
@@ -62,13 +64,14 @@ download_file() {
         exit 1
     fi
 
-    chmod 600 "${tmp_file}"
+    chmod "${file_mode}" "${tmp_file}"
     mv -f "${tmp_file}" "${dest_path}"
 }
 
 process_list() {
     list="$1"
     overwrite="$2"
+    file_mode="$3"
 
     printf '%s\n' "$list" | while IFS= read -r src_path; do
         case "$src_path" in
@@ -78,11 +81,11 @@ process_list() {
         dest_path=$(basename -- "$src_path")
 
         if [ "$overwrite" = "1" ] || [ ! -f "$dest_path" ]; then
-            download_file "$src_path"
+            download_file "$src_path" "$file_mode"
         fi
     done
 }
 
 self_update "$@"
-process_list "$FILES" 1
-process_list "$KEEP_FILES" 0
+process_list "$FILES" 1 644
+process_list "$KEEP_FILES" 0 600
