@@ -10,7 +10,7 @@ SELF_PATH="backend/Build/update.sh"
 
 FILES="
 backend/Build/docker-compose.yml
-backend/Build/Caddyfile
+backend/Build/nginx.conf
 backend/PostgreSQL/init.sql
 "
 
