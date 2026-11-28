@@ -23,18 +23,37 @@ services:
     image: ghcr.io/kamiloso/langscanapp:production
     pull_policy: always
     restart: unless-stopped
-    ports:
-      - "8090:8080"
     env_file:
       - path: .env
         required: false
     environment:
       ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
     depends_on:
       db:
         condition: service_healthy
     networks:
       - db_network
+      - access_network
+
+  caddy:
+    build:
+      dockerfile_inline: |
+        FROM caddy:2-builder AS builder
+        RUN xcaddy build --with github.com/mholt/caddy-ratelimit
+
+        FROM caddy:2-alpine
+        COPY --from=builder /usr/bin/caddy /usr/bin/caddy
+    restart: unless-stopped
+    ports:
+      - "0.0.0.0:8090:8080"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+    networks:
       - access_network
 
 networks:
@@ -45,3 +64,5 @@ networks:
 
 volumes:
   pgdata:
+  caddy_data:
+  caddy_config:
