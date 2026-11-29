@@ -1,7 +1,6 @@
 ﻿using LangScan.Patches;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
 using Microsoft.OpenApi;
 
 namespace LangScan.Configuration;
@@ -36,11 +35,10 @@ public static class SwaggerConfig
 
     public static WebApplication SetupSwagger(this WebApplication app)
     {
-        if (app.Environment.IsDevelopment())
-        {
-            app.UseSwagger();
-            app.UseSwaggerUI();
-        }
+        // The app is open source anyway, so we'll expose this.
+
+        app.UseSwagger();
+        app.UseSwaggerUI();
 
         return app;
     }
