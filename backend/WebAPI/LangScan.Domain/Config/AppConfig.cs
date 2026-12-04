@@ -4,6 +4,7 @@ using System.Linq;
 namespace LangScan.Domain.Config;
 
 public record AppConfig(
+    int SafetyCountLimit,
     int MaxRetryCount,
     int AiPromptTimeoutMs,
     int AiPromptTryCount,
@@ -15,6 +16,7 @@ public record AppConfig(
     {
         error = this switch
         {
+            { SafetyCountLimit: < 0 } => $"{nameof(SafetyCountLimit)} must be greater than or equal to 0",
             { MaxRetryCount: < 0 } => $"{nameof(MaxRetryCount)} must be greater than or equal to 0",
             { AiPromptTimeoutMs: <= 0 } => $"{nameof(AiPromptTimeoutMs)} must be greater than 0",
             { AiPromptTryCount: < 0 } => $"{nameof(AiPromptTryCount)} must be greater than or equal to 0",

@@ -14,6 +14,11 @@ public record Phrase : ICrudEntity
     public required string? DefinitionKnown { get; set; }
     public required string? DefinitionLearning { get; set; }
 
+    public void SanitizeForCreation()
+    {
+        Id = 0;
+    }
+
     public void ApplyPatch(PhrasePatch patch)
     {
         WordKnown = patch.WordKnown;

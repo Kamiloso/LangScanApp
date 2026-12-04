@@ -4,10 +4,12 @@ using LangScan.Application.Extensions.Entities;
 using LangScan.Application.Extensions.Relations;
 using LangScan.Application.Interfaces;
 using LangScan.Application.SubServices;
+using LangScan.Domain.Config;
 using LangScan.Domain.Crud;
 using LangScan.Domain.Exceptions.Reasons;
 using LangScan.Domain.Model.Composite;
 using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -20,7 +22,8 @@ partial interface IPhraseHierarchyCrudService : ICrudService<PhraseHierarchy>;
 [AutoInterface]
 internal class PhraseHierarchyCrudService(
     IReqAuth reqAuth,
-    IAppDbContext db) : IPhraseHierarchyCrudService
+    IAppDbContext db,
+    AppConfig cfg) : IPhraseHierarchyCrudService
 {
     public async Task<PhraseHierarchy> Get(long id)
     {
@@ -49,14 +52,21 @@ internal class PhraseHierarchyCrudService(
 
         body.SanitizeForCreation();
 
-        if (!body.ReferencesUser(user)) // user deletion is forbidden
-            throw new InvalidUserReference();
+        if (!body.ReferencesUser(user))
+            throw new InvalidUserReference(); // user deletion is forbidden
+
+        if (!await body.PhraseGroup.ReferencedLanguagesExistAsync(db.Languages))
+            throw new LanguageNotFound(); // language deletion is forbidden
+
+        int estimatedCount = await db.PhraseGroups
+            .WhereReferences(user)
+            .CountAsync();
+
+        if (estimatedCount >= cfg.SafetyCountLimit || body.Phrases.Count() > cfg.SafetyCountLimit)
+            throw new TooManyResources();
 
         return await db.UseTransaction(IsolationLevel.ReadCommitted, async () =>
         {
-            if (!await body.PhraseGroup.ReferencedLanguagesExistAsync(db.Languages))
-                throw new LanguageNotFound(); // language deletion is forbidden
-
             db.PhraseGroups.Add(body.PhraseGroup);
 
             await db.SaveChangesAsync();

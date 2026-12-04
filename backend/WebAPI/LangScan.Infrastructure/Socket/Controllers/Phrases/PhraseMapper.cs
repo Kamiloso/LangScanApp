@@ -13,6 +13,7 @@ public partial class PhraseMapper : ICrudMapper<PhraseHierarchy, PhraseHierarchy
     public partial PhraseHierarchyGenerate ToDomain(PhraseHierarchyGenerateDto dto);
     public partial PhraseGroupPatch ToDomain(PhraseGroupPatchDto dto);
     public partial PhrasePatch ToDomain(PhrasePatchDto dto);
+    public partial Phrase ToDomain(PhraseDto dto);
     public partial PhraseHierarchy ToDomain(PhraseHierarchyDto dto);
     public partial PhraseHierarchyDto ToDto(PhraseHierarchy domain);
     public partial PhraseGroupDto ToDto(PhraseGroup domain);

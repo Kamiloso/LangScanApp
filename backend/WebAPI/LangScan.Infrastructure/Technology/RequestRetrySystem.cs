@@ -35,7 +35,9 @@ internal class RequestRetrySystem(
     private static bool IsRetryableException(Exception ex)
     {
         static bool IsTransient(string? sqlState) =>
-            sqlState is PostgresErrorCodes.SerializationFailure or PostgresErrorCodes.DeadlockDetected;
+            sqlState is PostgresErrorCodes.SerializationFailure
+                or PostgresErrorCodes.DeadlockDetected
+                or PostgresErrorCodes.ForeignKeyViolation;
 
         return ex switch
         {

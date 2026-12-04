@@ -53,11 +53,40 @@ public class PhraseHierarchyController(
         }
     );
 
+    [HttpPost("phrases")]
+    [SwaggerOperation(Summary = "Create new phrase")]
+    [Returns<PhraseDto>(HttpStatusCode.OK)]
+    [Throws(HttpStatusCode.Unauthorized, "Missing or invalid authentication token.")]
+    [Throws(HttpStatusCode.NotFound, "Phrase group with the specified ID does not exist or does not belong to the user.")]
+    [Throws(HttpStatusCode.Conflict, "Too many resources in the database.")]
+    public async Task<ActionResult<PhraseDto>> PostPhrase(
+        [FromBody] PhraseDto bodyDto) => await Run(
+        executor: async () =>
+        {
+            Phrase body = mapper.ToDomain(bodyDto);
+            Phrase result = await editService.PostPhrase(body);
+            return mapper.ToDto(result);
+        }
+    );
+
+    [HttpDelete("phrases/{id}")]
+    [SwaggerOperation(Summary = "Delete phrase")]
+    [Returns(HttpStatusCode.NoContent)]
+    [Throws(HttpStatusCode.Unauthorized, "Missing or invalid authentication token.")]
+    public async Task<ActionResult> DeletePhrase(
+        [FromRoute] long id) => await Run(
+        executor: async () =>
+        {
+            await editService.DeletePhrase(id);
+        }
+    );
+
     [HttpPost("generate")]
     [SwaggerOperation(Summary = "Generate new phrase hierarchy")]
     [Returns<PhraseHierarchyDto>(HttpStatusCode.OK)]
     [Throws(HttpStatusCode.Unauthorized, "Missing or invalid authentication token.")]
     [Throws(HttpStatusCode.NotFound, "Provided known or learning language ID does not exist.")]
+    [Throws(HttpStatusCode.Conflict, "Too many resources in the database.")]
     public async Task<ActionResult<PhraseHierarchyDto>> GeneratePhraseHierarchy(
         [FromBody] PhraseHierarchyGenerateDto bodyDto) => await Run(
         executor: async () =>

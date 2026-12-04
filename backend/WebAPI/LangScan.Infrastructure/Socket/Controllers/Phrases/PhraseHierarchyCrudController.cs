@@ -41,6 +41,7 @@ public class PhraseHierarchyCrudController(
     [Throws(HttpStatusCode.Unauthorized, "Missing or invalid authentication token.")]
     [Throws(HttpStatusCode.BadRequest, "The user reference in the request does not match the authenticated user.")]
     [Throws(HttpStatusCode.NotFound, "Provided known or learning language ID does not exist.")]
+    [Throws(HttpStatusCode.Conflict, "Too many resources in the database.")]
     public Task<ActionResult<PhraseHierarchyDto>> PostPhraseHierarchy(
         [FromBody] PhraseHierarchyDto bodyDto)
         => Post(bodyDto);
