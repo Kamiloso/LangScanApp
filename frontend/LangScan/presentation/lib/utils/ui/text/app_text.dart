@@ -16,6 +16,7 @@ class AppText{
 
   //home page
   static String get mrLucky => _currentLanguage.mrLucky;
+  static String get shopBuy => _currentLanguage.shopBuy;
 
   //repetitions page
   static String get searchHint => _currentLanguage.searchHint;

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:presentation/utils/ui/appearance/app_colors.dart';
 import 'package:presentation/utils/ui/appearance/app_typography.dart';
 import 'package:presentation/utils/ui/metrics/home_metrics.dart';
+import 'package:presentation/utils/ui/metrics/main_container_metrics.dart';
 import 'package:presentation/utils/ui/responsive%20ui/column_layout_settings.dart';
 import 'package:presentation/utils/ui/text/app_text.dart';
 import 'package:presentation/viewmodels/activities/activities_viewmodel.dart';
@@ -30,7 +31,7 @@ class FlashcardsPage extends StatelessWidget implements ColumnLayoutSettings {
   Widget buildPrimaryColumn(BuildContext context) {
     final vm = context.watch<FlashcardsViewModel>();
     final hasTwoColumns = TwoColumnLayoutScope.of(context);
-    final home = HomeMetrics(context);
+    final global = GlobalMetrics(context);
     final sets = vm.sets;
 
     return Panel(
@@ -46,7 +47,7 @@ class FlashcardsPage extends StatelessWidget implements ColumnLayoutSettings {
                   onChanged: context.read<FlashcardsViewModel>().setQuery,
                 ),
               ),
-              SizedBox(width: home.spacer),
+              SizedBox(width: global.spacer),
               PillButton(
                 icon: Icons.add,
                 label: AppText.newSet,
@@ -55,10 +56,10 @@ class FlashcardsPage extends StatelessWidget implements ColumnLayoutSettings {
               ),
             ],
           ),
-          SizedBox(height: home.spacer * 2),
+          SizedBox(height: global.spacer * 2),
           if (sets.isEmpty)
             Padding(
-              padding: EdgeInsets.all(home.spacer * 2),
+              padding: EdgeInsets.all(global.spacer * 2),
               child: Text(
                 AppText.noSets,
                 textAlign: TextAlign.center,
@@ -83,10 +84,10 @@ class FlashcardsPage extends StatelessWidget implements ColumnLayoutSettings {
             ),
             // single column layout: details appear under the selected set
             if (!hasTwoColumns && s.id == vm.selectedSetId) ...[
-              SizedBox(height: home.spacer),
+              SizedBox(height: global.spacer),
               const FlashcardsDetailPane(),
             ],
-            SizedBox(height: home.spacer * 1.5),
+            SizedBox(height: global.spacer * 1.5),
           ],
         ],
       ),

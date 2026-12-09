@@ -44,7 +44,7 @@ class RepetitionDetails extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(home.spacer * 2),
+      padding: EdgeInsets.all(g.spacer * 2),
       decoration: BoxDecoration(
         color: AppColors.almostBlack,
         borderRadius: BorderRadius.circular(g.radiusSmall * 2),
@@ -53,39 +53,39 @@ class RepetitionDetails extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(schedule.name, style: context.title(size: BaseSizes.textTitle)),
-          SizedBox(height: home.spacer),
+          SizedBox(height: g.spacer),
           Text(_variantLabel(),
               style: context.title().copyWith(color: AppColors.yellow)),
-          SizedBox(height: home.spacer),
+          SizedBox(height: g.spacer),
           Text('${AppText.day}: ${_intervalsLabel()}', style: body),
-          SizedBox(height: home.spacer * 2),
+          SizedBox(height: g.spacer * 2),
           Text(
             '${AppText.progress}: ${schedule.completedCount}/${schedule.totalCount}',
             style: body,
           ),
-          SizedBox(height: home.spacer),
+          SizedBox(height: g.spacer),
           ClipRRect(
             borderRadius: BorderRadius.circular(g.radiusNormal),
             child: LinearProgressIndicator(
               value: schedule.totalCount == 0
                   ? 0
                   : schedule.completedCount / schedule.totalCount,
-              minHeight: home.lifeBarHeight / 2,
+              minHeight: g.lifeBarHeight / 2,
               color: AppColors.lightGreen,
               backgroundColor: AppColors.darkGreen,
             ),
           ),
-          SizedBox(height: home.spacer * 2),
+          SizedBox(height: g.spacer * 2),
           Text(
             schedule.isFinished || next == null
                 ? AppText.finished
                 : '${AppText.nextRepetition}: ${_formatDate(next)}',
             style: body,
           ),
-          SizedBox(height: home.spacer * 2),
+          SizedBox(height: g.spacer * 2),
           Wrap(
-            spacing: home.spacer,
-            runSpacing: home.spacer,
+            spacing: g.spacer,
+            runSpacing: g.spacer,
             children: [
               _ActionChip(
                 icon: schedule.isPaused ? AppIcons.play : AppIcons.pause,

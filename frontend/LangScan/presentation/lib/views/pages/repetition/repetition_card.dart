@@ -36,13 +36,13 @@ class RepetitionCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.all(home.spacer * 1.5),
+        padding: EdgeInsets.all(g.spacer * 1.5),
         decoration: BoxDecoration(
           color: AppColors.almostBlack,
           borderRadius: BorderRadius.circular(radius),
           border: Border.all(
             color: isSelected ? AppColors.yellow : Colors.transparent,
-            width: home.lifeBArBorder,
+            width: g.lifeBArBorder,
           ),
         ),
         child: Row(
@@ -54,7 +54,7 @@ class RepetitionCard extends StatelessWidget {
                 children: [
                   Text(schedule.name,
                       style: context.title(size: BaseSizes.textLarge)),
-                  SizedBox(height: home.spacer / 2),
+                  SizedBox(height: g.spacer / 2),
                   Text(
                     schedule.setNames.join(', '),
                     maxLines: 1,
@@ -63,10 +63,10 @@ class RepetitionCard extends StatelessWidget {
                         .title(size: BaseSizes.textSmall)
                         .copyWith(fontWeight: FontWeight.w400),
                   ),
-                  SizedBox(height: home.spacer),
+                  SizedBox(height: g.spacer),
                   Wrap(
-                    spacing: home.spacer,
-                    runSpacing: home.spacer,
+                    spacing: g.spacer,
+                    runSpacing: g.spacer,
                     children: [
                       _EditPill(onTap: onEdit),
                       _CountPill(count: schedule.flashcardCount),
@@ -75,7 +75,7 @@ class RepetitionCard extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(width: home.spacer),
+            SizedBox(width: g.spacer),
             IconOnlyButton(
               icon: schedule.isPaused ? AppIcons.play : AppIcons.pause,
               onPressed: onTogglePause,

@@ -8,66 +8,63 @@ import 'package:lottie/lottie.dart';
 import 'package:presentation/viewmodels/home/cat_hand_viewmodel.dart';
 import 'package:provider/provider.dart';
 
-/// Zakres klatek z markerów w cat.json (30 fps, 900 klatek).
+// (30 fps, 900 frames) from cat.json.
 class _Clip {
   final double from;
   final double to;
   const _Clip(this.from, this.to);
 }
 
-enum _Pose { rest, right, left, up, down, mouth, purr }
+enum _Pose { rest, dead, mouth, purr }
 
 class CatView extends StatefulWidget {
-  /// Wywoływane po upuszczeniu jedzenia/picia na kota.
+  
+  //events
   final void Function(ShopItem item) onFeed;
+  final VoidCallback onPet; //the same as void Function()
+  final VoidCallback onDead;
 
-  /// Wywoływane co ~2 s podczas głaskania.
-  final VoidCallback onPet;
+  final bool isDead;
+  final String allowedDeadItemId;
 
-  const CatView({super.key, required this.onFeed, required this.onPet});
+  const CatView({super.key, required this.onFeed, required this.onPet, 
+                  required this.onDead, required this.isDead,
+                  required this.allowedDeadItemId});
 
   @override
   State<CatView> createState() => _CatViewState();
 }
 
 class _CatViewState extends State<CatView>
-    with SingleTickerProviderStateMixin {
+  with SingleTickerProviderStateMixin {
   static const String _asset = 'assets/cat/cat.json';
   static const double _fps = 30;
   static const double _totalFrames = 900;
-  static const double _restFrame = 111; // marker "idle"
+  static const double _restFrame = 111; // idle pose (freeze frame)
 
-  // idle (losowane, kot przez większość czasu stoi)
+  // idle animations (frame ranges - the animation is one timeline)
   static const List<_Clip> _idleClips = [
     _Clip(0, 23), // blink
     _Clip(207, 284), // yawn
-    _Clip(41, 112), // rozglądanie w prawo
-    _Clip(283, 327), // rozglądanie w lewo
+    _Clip(41, 112), // look right
+    _Clip(283, 327), // look left
+    _Clip(359, 408), // look up
+    _Clip(128, 178), // look down
   ];
 
-  // spojrzenie: wejście / wyjście
-  static const _gazeIn = {
-    _Pose.right: _Clip(41, 56),
-    _Pose.down: _Clip(128, 163),
-    _Pose.left: _Clip(283, 304),
-    _Pose.up: _Clip(359, 394),
-  };
-  static const _gazeOut = {
-    _Pose.right: _Clip(93, 112),
-    _Pose.down: _Clip(178, 193),
-    _Pose.left: _Clip(313, 327),
-    _Pose.up: _Clip(393, 408),
-  };
-
-  // głaskanie
+  // petting
   static const _toPurr = _Clip(441, 459);
   static const _purrLoop = _Clip(459, 538);
   static const _fromPurr = _Clip(537, 565);
 
-  // jedzenie
+  // eating
   static const _openMouth = _Clip(687, 732);
   static const _closeMouth = _Clip(735, 769);
-  static const _undoOpenMouth = _Clip(732, 687); // gdy user się rozmyśli
+
+  // dead
+  static const _toSleep = _Clip(570, 600);
+  static const _sleep = _Clip(605, 655);
+  static const _fromSleep = _Clip(658, 680);
 
   late final AnimationController _c = AnimationController(vsync: this);
   late final CatHandViewModel _hand;
@@ -76,22 +73,39 @@ class _CatViewState extends State<CatView>
 
   Timer? _idleTimer;
   Timer? _petTimer;
+  Timer? _sleepTimer;
 
   _Pose _current = _Pose.rest;
   _Pose _target = _Pose.rest;
+
   bool _busy = false;
   bool _loaded = false;
-  bool _overCat = false; // przeciągany przedmiot nad kotem
-  bool _petting = false;
-  bool _fed = false; // przedmiot został upuszczony na kota
+  bool _overCat = false; //user holds item
+  bool _petting = false; //user is touching the cat
+  bool _fed = false; //cat is being fed
+  bool _dead = false; //cat is dead
 
   double _p(double frame) => frame / _totalFrames;
 
   @override
   void initState() {
     super.initState();
+    _dead = widget.isDead;
     _hand = context.read<CatHandViewModel>();
     _hand.addListener(_onHand);
+  }
+
+  @override
+  void didUpdateWidget(covariant CatView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.isDead != widget.isDead) {
+      _dead = widget.isDead;
+      if (_dead) {
+        _petting = false;
+        _overCat = false;
+      }
+      _refresh();
+    }
   }
 
   @override
@@ -99,34 +113,36 @@ class _CatViewState extends State<CatView>
     _hand.removeListener(_onHand);
     _idleTimer?.cancel();
     _petTimer?.cancel();
+    _sleepTimer?.cancel();
     _c.dispose();
     super.dispose();
   }
 
-  // ---------- cel animacji ----------
-
+  //when user stops holding an item
   void _onHand() {
     if (!_hand.holding) _overCat = false;
     _refresh();
   }
 
-  _Pose _gazeFor(Offset pointer) {
-    final box = _catKey.currentContext?.findRenderObject() as RenderBox?;
-    if (box == null || !box.hasSize) return _Pose.rest;
-    final center = box.localToGlobal(box.size.center(Offset.zero));
-    final d = pointer - center;
-    if (d.distance < box.size.shortestSide * 0.1) return _Pose.rest;
-    if (d.dx.abs() > d.dy.abs()) return d.dx > 0 ? _Pose.right : _Pose.left;
-    return d.dy > 0 ? _Pose.down : _Pose.up;
-  }
-
+  //choses the pose
   _Pose _computeTarget() {
-    if (_hand.holding) {
-      if (_overCat) return _Pose.mouth;
-      final p = _hand.pointer;
-      return p == null ? _Pose.rest : _gazeFor(p);
+    final canFeedCurrentItem =
+        !_dead || (_hand.heldItem == widget.allowedDeadItemId);
+
+    if (_dead && !canFeedCurrentItem) {
+      return _Pose.dead;
     }
-    return _petting ? _Pose.purr : _Pose.rest;
+    if (_hand.holding && canFeedCurrentItem) {
+      if (_overCat) return _Pose.mouth;
+      return _Pose.rest;
+    }
+    if (!_dead && _petting) {
+      return _Pose.purr;
+    }
+    if (_dead) {
+      return _Pose.dead;
+    }
+    return _Pose.rest;
   }
 
   void _refresh() {
@@ -135,8 +151,6 @@ class _CatViewState extends State<CatView>
     _target = t;
     _advance();
   }
-
-  // ---------- odtwarzanie ----------
 
   Future<void> _play(_Clip clip) async {
     _c.value = _p(clip.from);
@@ -148,21 +162,23 @@ class _CatViewState extends State<CatView>
     );
   }
 
+  //play animations to enter a pose
   Future<void> _enter(_Pose pose) async {
     switch (pose) {
-      case _Pose.right || _Pose.left || _Pose.up || _Pose.down:
-        await _play(_gazeIn[pose]!); // zostaje na ostatniej klatce
       case _Pose.mouth:
         await _play(_openMouth);
       case _Pose.purr:
         await _play(_toPurr);
+      case _Pose.dead:
+        await _play(_toSleep);
       case _Pose.rest:
         break;
     }
   }
 
+  //play animations in purr/dead
   void _onEntered(_Pose pose) {
-    if (pose != _Pose.purr) return;
+    if (pose == _Pose.purr){
     _c.repeat(
       min: _p(_purrLoop.from),
       max: _p(_purrLoop.to),
@@ -175,26 +191,44 @@ class _CatViewState extends State<CatView>
       const Duration(seconds: 2),
       (_) => widget.onPet(),
     );
+    }
+    
+    if (pose == _Pose.dead){
+    _c.repeat(
+      min: _p(_sleep.from),
+      max: _p(_sleep.to),
+      period: Duration(
+        milliseconds: ((_sleep.to - _sleep.from) / _fps * 1000).round(),
+      ),
+    );
+    _sleepTimer?.cancel();
+    _sleepTimer = Timer.periodic(
+      const Duration(seconds: 2),
+      (_) => widget.onDead(),
+    );
+    }
+    return;
   }
 
+  //play animations to leave a pose
   Future<void> _leave(_Pose pose) async {
     switch (pose) {
-      case _Pose.right || _Pose.left || _Pose.up || _Pose.down:
-        await _play(_gazeOut[pose]!);
       case _Pose.mouth:
-        await _play(_fed ? _closeMouth : _undoOpenMouth);
+        await _play(_fed ? _closeMouth : _closeMouth);
         _fed = false;
       case _Pose.purr:
         _petTimer?.cancel();
         _c.stop();
         await _play(_fromPurr);
+      case _Pose.dead:
+        _sleepTimer?.cancel();
+        _c.stop();
+        await _play(_fromSleep);
       case _Pose.rest:
         break;
     }
   }
 
-  /// Przechodzi stopniowo do _target: najpierw wyjście z aktualnej pozy,
-  /// potem wejście w docelową. Zmiana celu w trakcie jest uwzględniana w pętli.
   Future<void> _advance() async {
     if (_busy || !_loaded || !mounted) return;
     _busy = true;
@@ -216,11 +250,9 @@ class _CatViewState extends State<CatView>
     if (mounted) _scheduleIdle();
   }
 
-  // ---------- idle ----------
-
   void _scheduleIdle() {
     _idleTimer?.cancel();
-    _idleTimer = Timer(Duration(seconds: 6 + _rng.nextInt(9)), _playIdle);
+    _idleTimer = Timer(Duration(seconds: 3 + _rng.nextInt(3)), _playIdle);
   }
 
   Future<void> _playIdle() async {
@@ -236,22 +268,26 @@ class _CatViewState extends State<CatView>
     _busy = false;
     if (!mounted) return;
     _scheduleIdle();
-    _advance(); // gdyby w trakcie zmienił się cel (np. głaskanie)
+    _advance();
   }
-
-  // ---------- UI ----------
 
   void _setPetting(bool value) {
     _petting = value;
     _refresh();
   }
 
+  bool _canAcceptItem(ShopItem? item) =>
+      item != null && (!_dead || item.id == widget.allowedDeadItemId);
+
+  bool _canFeedItem(ShopItem? item) =>
+      _canAcceptItem(item) && _current == _Pose.mouth;
+
   @override
   Widget build(BuildContext context) {
+
     return Listener(
-      // dotyk: głaskanie, gdy palec jest na kocie
       onPointerDown: (e) {
-        if (e.kind == PointerDeviceKind.touch) _setPetting(true);
+        if (!_dead && e.kind == PointerDeviceKind.touch) _setPetting(true);
       },
       onPointerUp: (e) {
         if (e.kind == PointerDeviceKind.touch) _setPetting(false);
@@ -260,13 +296,15 @@ class _CatViewState extends State<CatView>
         if (e.kind == PointerDeviceKind.touch) _setPetting(false);
       },
       child: MouseRegion(
-        // mysz: głaskanie, gdy kursor jest nad kotem
-        onEnter: (_) => _setPetting(true),
+        onEnter: (_) {
+          if (!_dead) _setPetting(true);
+        },
         onExit: (_) => _setPetting(false),
         child: DragTarget<ShopItem>(
-          onWillAcceptWithDetails: (_) => true,
-          onMove: (_) {
-            if (_overCat) return;
+          onWillAcceptWithDetails: (details) =>
+              _canAcceptItem(details.data),
+          onMove: (details) {
+            if (!_canAcceptItem(details.data) || _overCat) return;
             _overCat = true;
             _refresh();
           },
@@ -275,6 +313,7 @@ class _CatViewState extends State<CatView>
             _refresh();
           },
           onAcceptWithDetails: (details) {
+            if (!_canFeedItem(details.data)) return;
             _fed = true;
             _overCat = false;
             widget.onFeed(details.data);
@@ -285,7 +324,6 @@ class _CatViewState extends State<CatView>
             aspectRatio: 1,
             child: Lottie.asset(
               _asset,
-              // package: 'presentation', // jeśli asset jest w pakiecie presentation
               controller: _c,
               fit: BoxFit.contain,
               onLoaded: (composition) {

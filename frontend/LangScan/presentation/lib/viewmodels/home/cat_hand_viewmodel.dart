@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 
-/// Informuje kota, że użytkownik trzyma jedzenie/picie i gdzie jest palec/kursor.
 class CatHandViewModel extends ChangeNotifier {
   bool _holding = false;
+  String? _heldItem;
   Offset? _pointer;
 
   bool get holding => _holding;
+  String get heldItem => _heldItem ?? "";
   Offset? get pointer => _pointer;
 
-  void pickUp() {
+  void pickUp(String id) {
     _holding = true;
+    _heldItem = id;
     notifyListeners();
   }
 
@@ -20,6 +22,7 @@ class CatHandViewModel extends ChangeNotifier {
 
   void release() {
     _holding = false;
+    _heldItem ="";
     _pointer = null;
     notifyListeners();
   }

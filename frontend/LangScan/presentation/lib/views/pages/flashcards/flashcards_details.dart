@@ -53,7 +53,7 @@ class _CardList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final home = HomeMetrics(context);
+    final home = GlobalMetrics(context);
     final vm = context.read<FlashcardsViewModel>();
 
     return Panel(
@@ -127,9 +127,9 @@ class _FlashcardDetail extends StatelessWidget {
               onTap: () => vm.selectCard(null),
             ),
           ),
-          SizedBox(height: home.spacer * 1.5),
+          SizedBox(height: g.spacer * 1.5),
           Container(
-            padding: EdgeInsets.symmetric(vertical: home.spacer * 2),
+            padding: EdgeInsets.symmetric(vertical: g.spacer * 2),
             decoration: BoxDecoration(
               color: AppColors.pink,
               borderRadius: BorderRadius.circular(g.radiusSmall * 2),
@@ -142,15 +142,15 @@ class _FlashcardDetail extends StatelessWidget {
                   .copyWith(color: AppColors.almostBlack),
             ),
           ),
-          SizedBox(height: home.spacer * 1.5),
+          SizedBox(height: g.spacer * 1.5),
           _MasterySelector(current: card.mastery, onChanged: vm.setMastery),
-          SizedBox(height: home.spacer * 1.5),
+          SizedBox(height: g.spacer * 1.5),
           _Field(label: AppText.translation, value: card.translation),
           _Field(label: AppText.definition, value: card.definition),
           _Field(label: AppText.example, value: card.example),
           Wrap(
-            spacing: home.spacer,
-            runSpacing: home.spacer,
+            spacing: g.spacer,
+            runSpacing: g.spacer,
             children: [
               PillButton(
                 icon: AppIcons.pencil,
@@ -225,15 +225,15 @@ class _Field extends StatelessWidget {
     final home = HomeMetrics(context);
     final g = GlobalMetrics(context);
     return Padding(
-      padding: EdgeInsets.only(bottom: home.spacer * 1.5),
+      padding: EdgeInsets.only(bottom: g.spacer * 1.5),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(label.toUpperCase(), style: context.title()),
-          SizedBox(height: home.spacer / 2),
+          SizedBox(height: g.spacer / 2),
           Container(
             width: double.infinity,
-            padding: EdgeInsets.all(home.spacer * 1.5),
+            padding: EdgeInsets.all(g.spacer * 1.5),
             decoration: BoxDecoration(
               color: AppColors.lightGreen,
               borderRadius: BorderRadius.circular(g.radiusSmall * 2),

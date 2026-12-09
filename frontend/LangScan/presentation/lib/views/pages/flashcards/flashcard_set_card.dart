@@ -29,7 +29,6 @@ class FlashcardSetCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final home = HomeMetrics(context);
     final g = GlobalMetrics(context);
     final menu = Menulayoutcalculator(context);
     final small = menu.buttonSize * 0.8;
@@ -37,13 +36,13 @@ class FlashcardSetCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.all(home.spacer * 1.5),
+        padding: EdgeInsets.all(g.spacer * 1.5),
         decoration: BoxDecoration(
           color: AppColors.almostBlack,
           borderRadius: BorderRadius.circular(g.radiusSmall * 2),
           border: Border.all(
             color: isSelected ? AppColors.yellow : Colors.transparent,
-            width: home.lifeBArBorder,
+            width: g.lifeBArBorder,
           ),
         ),
         child: Row(
@@ -57,17 +56,17 @@ class FlashcardSetCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: context.title()),
-                  SizedBox(height: home.spacer / 2),
+                  SizedBox(height: g.spacer / 2),
                   Text(
                     set.language.nativeName,
                     style: context
                         .title(size: BaseSizes.textSmall)
                         .copyWith(fontWeight: FontWeight.w400),
                   ),
-                  SizedBox(height: home.spacer),
+                  SizedBox(height: g.spacer),
                   Wrap(
-                    spacing: home.spacer,
-                    runSpacing: home.spacer,
+                    spacing: g.spacer,
+                    runSpacing: g.spacer,
                     children: [
                       // opens the detail pane with the cards of this set
                       PillButton(
@@ -86,7 +85,7 @@ class FlashcardSetCard extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(width: home.spacer),
+            SizedBox(width: g.spacer),
             Column(
               children: [
                 IconOnlyButton(
@@ -98,7 +97,7 @@ class FlashcardSetCard extends StatelessWidget {
                   colorBackground: AppColors.pink,
                   colorIcon: AppColors.almostBlack,
                 ),
-                SizedBox(height: home.spacer),
+                SizedBox(height: g.spacer),
                 IconOnlyButton(
                   icon: AppIcons.arrowsRotateCwHorizontal,
                   onPressed: onCreateSchedule,

@@ -6,6 +6,9 @@ import 'package:domain/entities/home/shop_item.dart';
 import 'package:presentation/viewmodels/home/cat_bar_viewmodel.dart';
 import 'package:presentation/views/pages/home/cat_view.dart';
 import 'package:provider/provider.dart';
+import 'package:presentation/viewmodels/home/cat_hand_viewmodel.dart';
+import 'package:presentation/viewmodels/home/cat_shop_viewmodel.dart';
+import 'package:presentation/views/pages/home/cat_shop.dart';
 
 class HomePage extends StatelessWidget implements ColumnLayoutSettings{
   const HomePage({
@@ -18,18 +21,32 @@ class HomePage extends StatelessWidget implements ColumnLayoutSettings{
   @override
   bool get isSecondaryColumnActive => true;
 
-  Widget _buildCat(BuildContext context) => CatView(
+  Widget _buildCat(BuildContext context) {
+      final cat = context.watch<CatBarViewModel>();
+      const reviveItemId = 'heart';
+
+      return CatView(
+        isDead: cat.isDead,
+        allowedDeadItemId: reviveItemId,
         onFeed: (ShopItem item) {
-          final cat = context.read<CatBarViewModel>();
+          if (cat.isDead && item.id != reviveItemId) return;
+
+          context.read<CatHandViewModel>().release();
+          if (!context.read<CatShopViewModel>().consumeItem(item)) return;
+
           cat.adjustNeed(CatNeeds.hunger, item.effect.hungerEffect);
           cat.adjustNeed(CatNeeds.thirst, item.effect.thirstEffect);
           cat.adjustNeed(CatNeeds.boredom, item.effect.boredomEffect);
         },
-        onPet: () =>
-            context.read<CatBarViewModel>().adjustNeed(CatNeeds.boredom, 20),
+        onPet: () {
+          if (cat.isDead) return;
+          cat.adjustNeed(CatNeeds.boredom, 20);
+        },
+        onDead: () {},
       );
+    }
 
-  Widget _buildShop(BuildContext context) => const Text('B');
+  Widget _buildShop(BuildContext context) => const CatShop();
   Widget _buildLifeBar(BuildContext context) => const CatLifeBar();
 
   @override
@@ -40,8 +57,10 @@ class HomePage extends StatelessWidget implements ColumnLayoutSettings{
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        _buildLifeBar(context),
-        if (!hasTwoColumns) _buildCat(context),
+        if (!hasTwoColumns)...[
+          _buildLifeBar(context),
+          _buildCat(context),
+        ],
         _buildShop(context),
       ],
     );
@@ -49,7 +68,14 @@ class HomePage extends StatelessWidget implements ColumnLayoutSettings{
 
   @override
   Widget? buildSecondaryColumn(BuildContext context) {
-    return _buildCat(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _buildLifeBar(context),
+        _buildCat(context),
+      ],
+    );
   }
 
   @override

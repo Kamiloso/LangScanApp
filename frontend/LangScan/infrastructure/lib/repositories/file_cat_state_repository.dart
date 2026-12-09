@@ -1,24 +1,50 @@
 import 'package:domain/entities/home/cat_state.dart';
 import 'package:domain/repositories/home/cat_state_repository.dart';
-import '../dto/cat_state_dto.dart';
 import '../storage/json_file_saver.dart';
 
+// Whole state lives in memory, every save rewrites the file.
 class FileCatStateRepository implements CatStateRepository {
-  final JsonFileSaver _store;
-  FileCatStateRepository(this._store);
+  FileCatStateRepository._(this._saver, this._state);
 
-  @override
-  Future<CatState?> load() async {
-    final json = await _store.read();
-    if (json == null) return null;
+  final JsonFileSaver _saver;
+  CatState _state;
+  Future<void> _writeQueue = Future.value();
+
+  static Future<FileCatStateRepository> open(JsonFileSaver saver) async {
+    CatState? loaded;
     try {
-      return CatStateDto.fromJson(json).toDomain();
+      final j = await saver.read();
+      if (j != null) {
+        loaded = CatState(
+          thirst: (j['thirst'] as num).toDouble(),
+          hunger: (j['hunger'] as num).toDouble(),
+          boredom: (j['boredom'] as num).toDouble(),
+          lastUpdated: DateTime.parse(j['lastUpdated'] as String).toLocal(),
+        );
+      }
     } catch (_) {
-      return null;
+      // corrupted file: start from the initial state
     }
+    return FileCatStateRepository._(
+      saver,
+      loaded ?? CatState.initial(DateTime.now()),
+    );
   }
 
   @override
-  Future<void> save(CatState state) =>
-      _store.write(CatStateDto.fromDomain(state).toJson());
+  CatState get state => _state;
+
+  @override
+  Future<void> save(CatState state) {
+    _state = state;
+    final data = {
+      'thirst': state.thirst,
+      'hunger': state.hunger,
+      'boredom': state.boredom,
+      'lastUpdated': state.lastUpdated.toUtc().toIso8601String(),
+    };
+    // one write at a time (the saver uses a single tmp file)
+    _writeQueue = _writeQueue.catchError((_) {}).then((_) => _saver.write(data));
+    return _writeQueue;
+  }
 }

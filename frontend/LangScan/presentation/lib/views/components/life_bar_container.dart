@@ -28,10 +28,10 @@ class CatBarContainer extends StatelessWidget {
           size: globalMetrics.iconSize,
           color: AppColors.pale,
         ),
-        SizedBox(width: metrics.spacer),
+        SizedBox(width: globalMetrics.spacer),
         Expanded(
           child: Container(
-            height: metrics.lifeBarHeight,
+            height: globalMetrics.lifeBarHeight,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(globalMetrics.radiusNormal),
             ),
@@ -44,8 +44,8 @@ class CatBarContainer extends StatelessWidget {
                       color: AppColors.almostBlack,
                       borderRadius: BorderRadius.circular(globalMetrics.radiusNormal),
                       border: Border.all(
-                        color: AppColors.lightGreen,
-                        width: metrics.lifeBArBorder,
+                        color: AppColors.almostBlack,
+                        width: globalMetrics.lifeBArBorder,
                       ),
                     ),
                   ),

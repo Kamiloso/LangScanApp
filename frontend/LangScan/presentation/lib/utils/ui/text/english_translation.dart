@@ -4,6 +4,7 @@ class EnglishTranslation implements TextOrigin{
 
   //home page
   @override String get mrLucky => "Mr. Lucky";
+  @override String get shopBuy => "Buy";
 
   //repetition page
   @override String get searchHint => "Search repetitions...";

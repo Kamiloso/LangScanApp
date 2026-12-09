@@ -11,11 +11,10 @@ class Panel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final home = HomeMetrics(context);
     final g = GlobalMetrics(context);
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(home.spacer * 2),
+      padding: EdgeInsets.all(g.spacer * 2),
       decoration: BoxDecoration(
         color: color ?? AppColors.lightGreen,
         borderRadius: BorderRadius.circular(g.radiusSmall * 3),

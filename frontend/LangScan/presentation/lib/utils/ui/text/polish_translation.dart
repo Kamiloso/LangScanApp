@@ -4,6 +4,7 @@ class PolishTranslation implements TextOrigin{
 
   //home page
   @override String get mrLucky => "Pan. Lucky";
+  @override String get shopBuy => "Kup";
 
   //repetition page
   @override String get searchHint => "Szukaj powtórki...";

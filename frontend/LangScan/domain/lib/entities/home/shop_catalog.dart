@@ -1,15 +1,11 @@
-import 'package:domain/entities/home/shop_item.dart';
 import 'package:domain/entities/home/item_effect.dart';
-import 'package:domain/repositories/home/shop_catalog_repository.dart';
+import 'package:domain/entities/home/shop_item.dart';
 
-//+ when it replenishes the need (positive effect good)
-//- when it drains it (negative effect bad)
-class StaticShopCatalogRepository implements ShopCatalogRepository {
-  static const List<ShopItem> _shopItems = [
+const List<ShopItem> shopCatalog = [
     ShopItem(
     id: 'kibble',
     name: 'Kibble',
-    imageAsset: 'assets/images/kibble.png',
+    imageAsset: 'assets/art/kibble.png',
     category: ShopCategory.food,
     price: 10,
     effect: ItemEffect(hungerEffect: 20, thirstEffect: -20, boredomEffect: -5),
@@ -17,7 +13,7 @@ class StaticShopCatalogRepository implements ShopCatalogRepository {
     ShopItem(
       id: 'singleKibble',
       name: 'Single Kibble',
-      imageAsset: 'assets/images/cookie.png',
+      imageAsset: 'assets/art/cookie.png',
       category: ShopCategory.food,
       price: 5,
       effect: ItemEffect(hungerEffect: 5, thirstEffect: -10, boredomEffect: 5),
@@ -25,7 +21,7 @@ class StaticShopCatalogRepository implements ShopCatalogRepository {
     ShopItem(
       id: 'cookie',
       name: 'Cookie',
-      imageAsset: 'assets/images/fish.png',
+      imageAsset: 'assets/art/fish.png',
       category: ShopCategory.food,
       price: 15,
       effect: ItemEffect(hungerEffect: 10, thirstEffect: -10, boredomEffect: 10),
@@ -33,7 +29,7 @@ class StaticShopCatalogRepository implements ShopCatalogRepository {
     ShopItem(
       id: 'salmon',
       name: 'Salmon',
-      imageAsset: 'assets/images/salmon.png',
+      imageAsset: 'assets/art/salmon.png',
       category: ShopCategory.food,
       price: 30,
       effect: ItemEffect(hungerEffect: 40, thirstEffect: 10, boredomEffect: 20),
@@ -41,7 +37,7 @@ class StaticShopCatalogRepository implements ShopCatalogRepository {
     ShopItem(
       id: 'water',
       name: 'Water',
-      imageAsset: 'assets/images/water.png',
+      imageAsset: 'assets/art/water.png',
       category: ShopCategory.drinks,
       price: 5,
       effect: ItemEffect(hungerEffect: 0, thirstEffect: 20, boredomEffect: -10),
@@ -49,7 +45,7 @@ class StaticShopCatalogRepository implements ShopCatalogRepository {
     ShopItem(
       id: 'milk',
       name: 'Milk',
-      imageAsset: 'assets/images/milk.png',
+      imageAsset: 'assets/art/milk.png',
       category: ShopCategory.drinks,
       price: 10,
       effect: ItemEffect(hungerEffect: 5, thirstEffect: 20, boredomEffect: 10),
@@ -57,7 +53,7 @@ class StaticShopCatalogRepository implements ShopCatalogRepository {
     ShopItem(
       id: 'milk_bottle',
       name: 'Milk Bottle',
-      imageAsset: 'assets/images/milk_bottle.png',
+      imageAsset: 'assets/art/milk_bottle.png',
       category: ShopCategory.drinks,
       price: 20,
       effect: ItemEffect(hungerEffect: 10, thirstEffect: 30, boredomEffect: 15),
@@ -65,7 +61,7 @@ class StaticShopCatalogRepository implements ShopCatalogRepository {
     ShopItem(
       id: 'soup',
       name: 'Soup',
-      imageAsset: 'assets/images/soup.png',
+      imageAsset: 'assets/art/soup.png',
       category: ShopCategory.drinks,
       price: 30,
       effect: ItemEffect(hungerEffect: 25, thirstEffect: 25, boredomEffect: 20),
@@ -73,7 +69,7 @@ class StaticShopCatalogRepository implements ShopCatalogRepository {
     ShopItem(
       id: 'heart',
       name: 'Revive Potion',
-      imageAsset: 'assets/images/heart.png',
+      imageAsset: 'assets/art/heart.png',
       category: ShopCategory.drinks,
       price: 100,
       effect: ItemEffect(
@@ -83,6 +79,3 @@ class StaticShopCatalogRepository implements ShopCatalogRepository {
       ),
     )
   ];
-
-  @override Future<List<ShopItem>> getShopItems() async => _shopItems;
-}

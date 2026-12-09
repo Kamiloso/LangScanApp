@@ -23,7 +23,7 @@ class ActivitySettings extends StatelessWidget {
   Widget build(BuildContext context) {
     final vm = context.watch<ActivitiesViewModel>();
     final all = context.watch<FlashcardsViewModel>().allSets;
-    final home = HomeMetrics(context);
+    final global = GlobalMetrics(context);
     final kind = vm.kind;
 
     if (kind == null) {
@@ -44,9 +44,9 @@ class ActivitySettings extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(kind.label, style: context.title(size: BaseSizes.textTitle)),
-          SizedBox(height: home.spacer * 2),
+          SizedBox(height: global.spacer * 2),
           Text(AppText.flashcardSets.toUpperCase(), style: context.title()),
-          SizedBox(height: home.spacer),
+          SizedBox(height: global.spacer),
           for (final s in all)
             _SetRow(
               set: s,
@@ -56,12 +56,12 @@ class ActivitySettings extends StatelessWidget {
                   vm.isSetSelected(s.id),
               onTap: () => vm.toggleSet(s, all),
             ),
-          SizedBox(height: home.spacer),
+          SizedBox(height: global.spacer),
           Text(AppText.timeLimit.toUpperCase(), style: context.title()),
-          SizedBox(height: home.spacer),
+          SizedBox(height: global.spacer),
           Wrap(
-            spacing: home.spacer,
-            runSpacing: home.spacer,
+            spacing: global.spacer,
+            runSpacing: global.spacer,
             children: [
               for (final m in _limits)
                 PillButton(
@@ -72,10 +72,10 @@ class ActivitySettings extends StatelessWidget {
                 ),
             ],
           ),
-          SizedBox(height: home.spacer * 2),
+          SizedBox(height: global.spacer * 2),
           if (showShortage)
             Padding(
-              padding: EdgeInsets.only(bottom: home.spacer),
+              padding: EdgeInsets.only(bottom: global.spacer),
               child: Text(
                 '${AppText.notEnoughCards}: ${kind.minCards}',
                 style: context.title().copyWith(color: AppColors.red),
@@ -122,8 +122,8 @@ class _SetRow extends StatelessWidget {
         onTap: enabled ? onTap : null,
         child: Container(
           width: double.infinity,
-          margin: EdgeInsets.only(bottom: home.spacer),
-          padding: EdgeInsets.all(home.spacer * 1.5),
+          margin: EdgeInsets.only(bottom: g.spacer),
+          padding: EdgeInsets.all(g.spacer * 1.5),
           decoration: BoxDecoration(
             color: selected ? AppColors.lightGreen : AppColors.darkGreen,
             borderRadius: BorderRadius.circular(g.radiusSmall * 2),

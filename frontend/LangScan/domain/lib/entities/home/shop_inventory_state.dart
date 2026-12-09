@@ -1,29 +1,17 @@
+//Points and owned items of the user. Only plain data.
 class ShopInventoryState {
+  final int points;
   final Map<String, int> items;
 
-  const ShopInventoryState({required this.items});
+  const ShopInventoryState({required this.points, required this.items});
 
-  int countOf(String itemId) => items[itemId] ?? 0;
+  //TODO: 200 starting points for testing, set to 0 once activities award points
+  factory ShopInventoryState.initial() =>
+      const ShopInventoryState(points: 200, items: {});
 
-  ShopInventoryState afterPointsAdded(int amount) => ShopInventoryState(
-        items: items,
+  ShopInventoryState copyWith({int? points, Map<String, int>? items}) =>
+      ShopInventoryState(
+        points: points ?? this.points,
+        items: items ?? this.items,
       );
-
-  ShopInventoryState? afterPurchase(String itemId, int price) {
-    return ShopInventoryState(
-      items: {...items, itemId: countOf(itemId) + 1},
-    );
-  }
-
-  ShopInventoryState? afterConsume(String itemId) {
-    final count = countOf(itemId);
-    if (count <= 0) return null;
-    final updated = {...items};
-    if (count == 1) {
-      updated.remove(itemId);
-    } else {
-      updated[itemId] = count - 1;
-    }
-    return ShopInventoryState(items: updated);
-  }
 }

@@ -12,7 +12,7 @@ class AdaptiveTwoColumnLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isWide = context.isMedium || context.isExpanded || context.isLarge;
+    final isWide = context.isExpanded || context.isLarge;
 
     final mainWidget = child as ColumnLayoutSettings;
     final secondChild = mainWidget.buildSecondaryColumn(context);

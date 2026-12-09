@@ -11,8 +11,5 @@ class HomeMetrics {
     this.context,
   );
 
-  late final double lifeBarHeight = context.scale(ContainerSizes.lifeBarHeight);
-  late final double lifeBArBorder = context.scale(ContainerSizes.borderSmall);
-  late final double spacer = context.scale(ContainerSizes.spacer);
-  late final double sideMargin = context.scale(ContainerSizes.sideMargin);
+  
 }

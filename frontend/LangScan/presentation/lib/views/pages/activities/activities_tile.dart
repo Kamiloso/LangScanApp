@@ -52,20 +52,20 @@ class ActivityTile extends StatelessWidget {
       child: Container(
         width: size,
         height: size,
-        padding: EdgeInsets.all(home.spacer),
+        padding: EdgeInsets.all(g.spacer),
         decoration: BoxDecoration(
           color: AppColors.blue,
           borderRadius: BorderRadius.circular(g.radiusSmall * 2),
           border: Border.all(
             color: isSelected ? AppColors.yellow : Colors.transparent,
-            width: home.lifeBArBorder * 1.5,
+            width: g.lifeBArBorder * 1.5,
           ),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(kind.icon, size: g.iconSize * 1.6, color: AppColors.almostBlack),
-            SizedBox(height: home.spacer),
+            SizedBox(height: g.spacer),
             Text(
               kind.label,
               maxLines: 2,

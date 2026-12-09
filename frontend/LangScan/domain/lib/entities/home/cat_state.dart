@@ -12,9 +12,9 @@ class CatState {
   });
 
   factory CatState.initial(DateTime now) => CatState(
-        thirst: 100,
-        hunger: 100,
-        boredom: 100,
+        thirst: 0,
+        hunger: 0,
+        boredom: 0,
         lastUpdated: now,
       );
 }

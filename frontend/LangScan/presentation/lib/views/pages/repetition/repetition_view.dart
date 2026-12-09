@@ -32,7 +32,7 @@ class RepetitionPage extends StatelessWidget implements ColumnLayoutSettings {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(home.spacer * 2),
+      padding: EdgeInsets.all(g.spacer * 2),
       decoration: BoxDecoration(
         color: AppColors.lightGreen,
         borderRadius: BorderRadius.circular(g.radiusSmall * 3),
@@ -45,10 +45,10 @@ class RepetitionPage extends StatelessWidget implements ColumnLayoutSettings {
             hint: AppText.searchHint,
             onChanged: context.read<RepetitionViewModel>().setQuery,
           ),
-          SizedBox(height: home.spacer * 2),
+          SizedBox(height: g.spacer * 2),
           if (schedules.isEmpty)
             Padding(
-              padding: EdgeInsets.all(home.spacer * 2),
+              padding: EdgeInsets.all(g.spacer * 2),
               child: Text(
                 AppText.noRepetitions,
                 textAlign: TextAlign.center,
@@ -67,10 +67,10 @@ class RepetitionPage extends StatelessWidget implements ColumnLayoutSettings {
             ),
             // w układzie jednokolumnowym szczegóły pojawiają się pod kartą
             if (!hasTwoColumns && s.id == vm.selectedId) ...[
-              SizedBox(height: home.spacer),
+              SizedBox(height: g.spacer),
               RepetitionDetails(schedule: s),
             ],
-            SizedBox(height: home.spacer * 1.5),
+            SizedBox(height: g.spacer * 1.5),
           ],
         ],
       ),

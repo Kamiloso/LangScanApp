@@ -42,10 +42,10 @@ class AccountPage extends StatelessWidget implements ColumnLayoutSettings {
         children: [
           // native language (= interface language)
           _title(context, AppText.nativeLanguage),
-          SizedBox(height: home.spacer),
+          SizedBox(height: g.spacer),
           Wrap(
-            spacing: home.spacer,
-            runSpacing: home.spacer,
+            spacing: g.spacer,
+            runSpacing: g.spacer,
             children: [
               for (final l in Language.nativeOptions)
                 PillButton(
@@ -56,17 +56,17 @@ class AccountPage extends StatelessWidget implements ColumnLayoutSettings {
                 ),
             ],
           ),
-          SizedBox(height: home.spacer * 3),
+          SizedBox(height: g.spacer * 3),
 
           // languages to learn + CEFR level
           _title(context, AppText.learningLanguages),
-          SizedBox(height: home.spacer),
+          SizedBox(height: g.spacer),
           for (final l in vm.learning)
             Container(
-              margin: EdgeInsets.only(bottom: home.spacer),
+              margin: EdgeInsets.only(bottom: g.spacer),
               padding: EdgeInsets.symmetric(
-                horizontal: home.spacer * 1.5,
-                vertical: home.spacer / 2,
+                horizontal: g.spacer * 1.5,
+                vertical: g.spacer / 2,
               ),
               decoration: BoxDecoration(
                 color: AppColors.almostBlack,
@@ -95,7 +95,7 @@ class AccountPage extends StatelessWidget implements ColumnLayoutSettings {
                       if (v != null) vm.setLevel(l.language, v);
                     },
                   ),
-                  SizedBox(width: home.spacer),
+                  SizedBox(width: g.spacer),
                   Opacity(
                     opacity: canRemove ? 1 : 0.3,
                     child: GestureDetector(
@@ -111,12 +111,12 @@ class AccountPage extends StatelessWidget implements ColumnLayoutSettings {
             ),
 
           if (addable.isNotEmpty) ...[
-            SizedBox(height: home.spacer),
+            SizedBox(height: g.spacer),
             _title(context, AppText.addLanguage),
-            SizedBox(height: home.spacer),
+            SizedBox(height: g.spacer),
             Wrap(
-              spacing: home.spacer,
-              runSpacing: home.spacer,
+              spacing: g.spacer,
+              runSpacing: g.spacer,
               children: [
                 for (final l in addable)
                   PillButton(
@@ -128,7 +128,7 @@ class AccountPage extends StatelessWidget implements ColumnLayoutSettings {
               ],
             ),
           ],
-          SizedBox(height: home.spacer * 3),
+          SizedBox(height: g.spacer * 3),
 
           Align(
             alignment: Alignment.centerLeft,

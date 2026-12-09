@@ -1,7 +1,6 @@
 import 'package:domain/entities/home/item_effect.dart';
 
 enum ShopCategory { food, drinks }
-enum ShopSubTab { inventory, buy }
 
 class ShopItem {
   final String id;

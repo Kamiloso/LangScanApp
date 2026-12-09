@@ -32,7 +32,7 @@ class ShopItemDraggable extends StatelessWidget {
         ),
       ),
       childWhenDragging: Opacity(opacity: 0.4, child: child),
-      onDragStarted: hand.pickUp,
+      onDragStarted: () => hand.pickUp(item.id),
       onDragUpdate: (d) => hand.move(d.globalPosition),
       onDragEnd: (_) => hand.release(),
       child: child,

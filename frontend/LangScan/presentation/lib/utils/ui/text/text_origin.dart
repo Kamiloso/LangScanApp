@@ -2,6 +2,7 @@ abstract class TextOrigin{
 
   //homePage
   String get mrLucky;
+  String get shopBuy;
 
   //repetition page
   String get searchHint;

@@ -3,6 +3,7 @@ import 'package:presentation/utils/ui/appearance/app_colors.dart';
 import 'package:presentation/utils/ui/appearance/app_typography.dart';
 import 'package:presentation/utils/ui/appearance/icons.dart';
 import 'package:presentation/utils/ui/metrics/home_metrics.dart';
+import 'package:presentation/utils/ui/metrics/main_container_metrics.dart';
 import 'package:presentation/utils/ui/text/app_text.dart';
 import 'package:presentation/viewmodels/home/cat_bar_viewmodel.dart';
 import 'package:presentation/views/components/life_bar_container.dart';
@@ -16,7 +17,7 @@ class CatLifeBar extends StatelessWidget{
   @override
   Widget build(BuildContext context){
     final viewmodel = context.watch<CatBarViewModel>();
-    HomeMetrics metrics = HomeMetrics(context);
+    GlobalMetrics metrics = GlobalMetrics(context);
 
     return Padding(
       padding: EdgeInsets.only(

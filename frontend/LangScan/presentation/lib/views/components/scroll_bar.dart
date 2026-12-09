@@ -51,7 +51,10 @@ class _CustomScrollBarState extends State<CustomScrollBar> {
               ),
               child: Directionality(
                 textDirection: TextDirection.ltr,
-                child: SingleChildScrollView(
+                child: ScrollConfiguration(
+                  behavior: ScrollConfiguration.of(context)
+                      .copyWith(scrollbars: false),
+                  child: SingleChildScrollView(
                   controller: _scrollController,
                   physics: const BouncingScrollPhysics(
                     parent: AlwaysScrollableScrollPhysics(),
@@ -67,6 +70,7 @@ class _CustomScrollBarState extends State<CustomScrollBar> {
                   ),
                 ),
               ),
+              )
             )
         )
       )

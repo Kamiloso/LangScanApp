@@ -69,7 +69,19 @@ flutter:
     - assets/models/PP-OCRv6_tiny_rec_infer.onnx
     - assets/models/PP-OCRv6_small_rec_infer.onnx
     - assets/models/ppocrv6_dict.txt
+    
     - assets/cat/cat.json
+
+    - assets/art/cat tube.png
+    - assets/art/cookie.png
+    - assets/art/fish.png
+    - assets/art/heart.png
+    - assets/art/kibble.png
+    - assets/art/milk_bottle.png
+    - assets/art/milk.png
+    - assets/art/salmon.png
+    - assets/art/soup.png
+    - assets/art/water.png
 
   fonts:
     - family: icomoon
