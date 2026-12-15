@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:presentation/views/pages/ocr/ocr_overlay.dart';
+import 'package:presentation/views/components/ocr_drop_zone.dart';
 import 'package:presentation/utils/ui/appearance/app_colors.dart';
 import 'package:presentation/utils/ui/appearance/icons.dart';
 import 'package:presentation/utils/ui/metrics/menu_layout_calculator.dart';
-import 'package:presentation/viewmodels/ocr_viewmodel.dart';
+import 'package:presentation/viewmodels/ocr/ocr_viewmodel.dart';
 import 'package:presentation/views/components/icon_only_button.dart';
 import 'package:presentation/views/components/scroll_bar.dart';
 import 'package:presentation/views/components/menu_bar.dart';
@@ -29,7 +31,6 @@ class MainContainer extends StatelessWidget {
       Pages.flashcards => const FlashcardsPage(),
       Pages.activities => const ActivitiesPage(),
       Pages.repetition => const RepetitionPage(),
-      
       Pages.account => const AccountPage(),
     };
   }
@@ -45,6 +46,7 @@ class MainContainer extends StatelessWidget {
 
     //theme and navigation
     final vm = context.watch<NavigationViewModel>();
+    final isOcrOpen = context.select<OcrViewModel, bool>((vm) => vm.isOpen);
     context.watch<ThemeViewModel>();
 
     //currentPage
@@ -85,6 +87,8 @@ class MainContainer extends StatelessWidget {
               child: currentPageWidget,
             ),
           ),
+
+          if (isOcrOpen) const OcrOverlay(),
 
           //the menu bar
           ExpandableMenu(
@@ -131,7 +135,11 @@ class MainContainer extends StatelessWidget {
                 colorPressed: AppColors.almostBlackBlue,
               ),
             ),
-          )
+          ),
+
+          Positioned.fill(
+            child: OcrDropZone(child: const SizedBox.expand()),
+          ),
         ],
       )
     );

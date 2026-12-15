@@ -59,4 +59,19 @@ abstract class TextOrigin{
   String get addLanguage;
   String get level;
   String get logout;
+
+
+  //ocr
+  String get ocrTitle;
+  String get ocrChooseImages;
+  String get ocrDropHint;
+  String get ocrPickHint;
+  String get ocrLoadingModels;
+  String get ocrRecognizing;
+  String get ocrNoText;
+  String get ocrImageFailed;
+  String get ocrModelError;
+  String get ocrCopy;
+  String get ocrCopied;
+  String get ocrDone;
 }

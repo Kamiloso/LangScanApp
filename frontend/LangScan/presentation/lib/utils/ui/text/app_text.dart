@@ -73,4 +73,18 @@ class AppText{
   static String get addLanguage => _currentLanguage.addLanguage;
   static String get level => _currentLanguage.level;
   static String get logout => _currentLanguage.logout;
+
+  //ocr
+  static String get ocrTitle => _currentLanguage.ocrTitle;
+  static String get ocrChooseImages => _currentLanguage.ocrChooseImages;
+  static String get ocrDropHint => _currentLanguage.ocrDropHint;
+  static String get ocrPickHint => _currentLanguage.ocrPickHint;
+  static String get ocrLoadingModels => _currentLanguage.ocrLoadingModels;
+  static String get ocrRecognizing => _currentLanguage.ocrRecognizing;
+  static String get ocrNoText => _currentLanguage.ocrNoText;
+  static String get ocrImageFailed => _currentLanguage.ocrImageFailed;
+  static String get ocrModelError => _currentLanguage.ocrModelError;
+  static String get ocrCopy => _currentLanguage.ocrCopy;
+  static String get ocrCopied => _currentLanguage.ocrCopied;
+  static String get ocrDone => _currentLanguage.ocrDone;
 }

@@ -61,4 +61,18 @@ class EnglishTranslation implements TextOrigin{
   @override String get addLanguage => "Add language";
   @override String get level => "Level";
   @override String get logout => "Log out";
+
+  //ocr
+  @override String get ocrTitle => "Add photos";
+  @override String get ocrChooseImages => "Choose images";
+  @override String get ocrDropHint => "Drag images here or click to choose from disk";
+  @override String get ocrPickHint => "Tap to choose images from the gallery or files";
+  @override String get ocrLoadingModels => "Loading the recognition model…";
+  @override String get ocrRecognizing => "Recognizing text";
+  @override String get ocrNoText => "No text found";
+  @override String get ocrImageFailed => "Could not read this image";
+  @override String get ocrModelError => "Could not load the OCR model";
+  @override String get ocrCopy => "Copy text";
+  @override String get ocrCopied => "Copied";
+  @override String get ocrDone => "Done";
 }

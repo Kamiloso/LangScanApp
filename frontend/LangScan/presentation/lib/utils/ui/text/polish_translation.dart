@@ -61,4 +61,18 @@ class PolishTranslation implements TextOrigin{
   @override String get addLanguage => "Dodaj język";
   @override String get level => "Poziom";
   @override String get logout => "Wyloguj";
+
+  //ocr
+  @override String get ocrTitle => "Dodaj zdjęcia";
+  @override String get ocrChooseImages => "Wybierz zdjęcia";
+  @override String get ocrDropHint => "Przeciągnij zdjęcia tutaj lub kliknij, aby wybrać z dysku";
+  @override String get ocrPickHint => "Kliknij, aby wybrać zdjęcia z galerii lub plików";
+  @override String get ocrLoadingModels => "Ładowanie modelu rozpoznawania…";
+  @override String get ocrRecognizing => "Rozpoznawanie tekstu";
+  @override String get ocrNoText => "Nie znaleziono tekstu";
+  @override String get ocrImageFailed => "Nie udało się odczytać tego zdjęcia";
+  @override String get ocrModelError => "Nie udało się załadować modelu OCR";
+  @override String get ocrCopy => "Kopiuj tekst";
+  @override String get ocrCopied => "Skopiowano";
+  @override String get ocrDone => "Gotowe";
 }
