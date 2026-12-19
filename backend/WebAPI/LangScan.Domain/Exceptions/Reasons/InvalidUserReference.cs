@@ -2,4 +2,4 @@
 
 public class InvalidUserReference() : AbortException(
     status: HttpStatus.BAD_REQUEST,
-    detail: "Provided user reference is invalid in the current context");
+    detail: "The user reference in the request does not match the authenticated user");

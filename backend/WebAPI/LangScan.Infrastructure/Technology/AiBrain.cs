@@ -1,7 +1,9 @@
 ﻿using LangScan.Application.Interfaces;
 using LangScan.Domain.Config;
+using LangScan.Domain.Exceptions.Reasons;
 using LangScan.Domain.Model.Ai;
 using LangScan.Domain.Systems;
+using Microsoft.Extensions.Logging;
 using OpenAI;
 using OpenAI.Chat;
 using System;
@@ -14,7 +16,10 @@ using System.Threading.Tasks;
 
 namespace LangScan.Infrastructure.Technology;
 
-internal class AiBrain(IPromptSystem promptSystem, AppConfig cfg) : IAiBrain
+internal class AiBrain(
+    IPromptSystem promptSystem,
+    AppConfig cfg,
+    ILogger<AiBrain> logger) : IAiBrain
 {
     public async Task<IEnumerable<AiResponse>> ProcessTextBlock(AiRequest request)
     {
@@ -81,7 +86,8 @@ internal class AiBrain(IPromptSystem promptSystem, AppConfig cfg) : IAiBrain
         }
 
     criticalLabel:
-        throw new AggregateException("Unable to send a prompt to any AI provider", exceptions);
+        logger.LogError(new AggregateException(exceptions), "Unable to get a usable response from any AI provider");
+        throw new AiUnavailable();
     }
 
     private ChatClient CreateClient(AiProviderConfig provider)

@@ -43,5 +43,6 @@ public abstract class AbortException(
         public const int UNPROCESSABLE_ENTITY = 422;
         public const int TOO_MANY_REQUESTS = 429;
         public const int INTERNAL_SERVER_ERROR = 500;
+        public const int SERVICE_UNAVAILABLE = 503;
     }
 }

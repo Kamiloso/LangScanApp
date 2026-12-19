@@ -18,6 +18,12 @@ public record PhraseHierarchy
     public void SanitizeForCreation()
     {
         PhraseGroup.Id = default;
+
+        foreach (var phrase in Phrases)
+        {
+            phrase.SanitizeForCreation();
+        }
+
         UpdateChildrenReferences();
     }
 

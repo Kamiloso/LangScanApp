@@ -8,8 +8,8 @@ namespace LangScan.Domain.Model.Ai;
 public record AiResponse(
     string WordKnown,
     string WordLearning,
-    string? DefinitionKnown,
-    string? DefinitionLearning)
+    string DefinitionKnown,
+    string DefinitionLearning)
 {
     public static bool AreOk(IEnumerable<AiResponse> enumerable)
         => enumerable.All(r =>

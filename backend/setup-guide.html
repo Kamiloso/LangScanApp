@@ -473,11 +473,12 @@
           <li>
             Fill the secrets template with your API keys (ensure this file remains listed in <code class="inline">.gitignore</code>).
             <div class="callout callout-info">
-              <strong>Info:</strong> Adding API keys is optional in development, though sending AI requests without them will result in internal server errors.
+              <strong>Info:</strong> Adding API keys is optional in development, though AI requests sent without them will be rejected with <code class="inline">503 Service Unavailable</code>.
             </div>
           </li>
           <li>Start the backend using the script.</li>
-          <li>When updating backend code, manage EF Core migrations using the <code class="inline">./PostgreSQL/migrator.bat</code> script.</li>
+          <li>Run the integration tests using the script (Docker must be running; the tests start their own temporary database).</li>
+          <li>When updating backend code, manage EF Core migrations using the <code class="inline">./WebAPI/migrator.bat</code> script.</li>
         </ul>
       </div>
     </section>

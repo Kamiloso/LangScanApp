@@ -44,6 +44,7 @@ internal class RequestRetrySystem(
             DbUpdateConcurrencyException => true,
             DbUpdateException { InnerException: PostgresException pgEx } => IsTransient(pgEx.SqlState),
             PostgresException pgEx => IsTransient(pgEx.SqlState),
+            InvalidOperationException { InnerException: { } inner } => IsRetryableException(inner),
             _ => false
         };
     }

@@ -1,6 +1,7 @@
 ﻿using LangScan.Application.Services.Users;
 using LangScan.Domain.Model.Entities;
 using LangScan.Domain.Model.Requests;
+using LangScan.Domain.Exceptions.Reasons;
 using LangScan.Infrastructure.Socket.Other;
 using LangScan.Infrastructure.Socket.Controllers.Accounts.Dto;
 using LangScan.Infrastructure.Socket.Extensions;
@@ -13,6 +14,7 @@ using System.Threading.Tasks;
 namespace LangScan.Infrastructure.Socket.Controllers.Accounts;
 
 [ApiController]
+[Throws<AuthorizationRequired>]
 [Route("api/account")]
 public class AccountController(
     IRequestRetrySystem retry,
@@ -22,7 +24,6 @@ public class AccountController(
     [HttpGet]
     [SwaggerOperation(Summary = "Get current account data")]
     [Returns<AccountDto>(HttpStatusCode.OK)]
-    [Throws(HttpStatusCode.Unauthorized, "Missing or invalid authentication token.")]
     public async Task<ActionResult<AccountDto>> GetAccount() => await Run(
         executor: async () =>
         {
@@ -34,7 +35,6 @@ public class AccountController(
     [HttpPatch("animal")]
     [SwaggerOperation(Summary = "Update animal data")]
     [Returns<AccountDto>(HttpStatusCode.OK)]
-    [Throws(HttpStatusCode.Unauthorized, "Missing or invalid authentication token.")]
     public async Task<ActionResult<AccountDto>> PatchAnimalData(
         [FromBody] AccountPatchDto bodyDto) => await Run(
         executor: async () =>

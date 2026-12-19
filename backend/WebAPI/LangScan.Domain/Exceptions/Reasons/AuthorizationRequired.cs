@@ -2,4 +2,4 @@
 
 public class AuthorizationRequired() : AbortException(
     status: HttpStatus.UNAUTHORIZED,
-    detail: "A valid JWT token is required");
+    detail: "A valid JWT token with a verified email is required");

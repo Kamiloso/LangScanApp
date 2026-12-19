@@ -2,4 +2,4 @@
 
 public class PhraseHierarchyNotFound() : AbortException(
     status: HttpStatus.NOT_FOUND,
-    detail: "Phrase hierarchy cannot be found");
+    detail: "Phrase group or phrase does not exist or belongs to another user");

@@ -47,18 +47,10 @@ public partial class AppDbContext(DbContextOptions<AppDbContext> options)
     {
         await using var transaction = await Database.BeginTransactionAsync(isolationLevel);
 
-        try
-        {
-            T result = await func();
-            await transaction.CommitAsync();
+        T result = await func();
+        await transaction.CommitAsync();
 
-            return result;
-        }
-        catch
-        {
-            await transaction.RollbackAsync();
-            throw;
-        }
+        return result;
     }
 
     public Task UseTransaction(IsolationLevel isolationLevel, Func<Task> action)

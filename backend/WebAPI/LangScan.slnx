@@ -3,4 +3,5 @@
   <Project Path="LangScan.Domain/LangScan.Domain.csproj" />
   <Project Path="LangScan.Infrastructure/LangScan.Infrastructure.csproj" />
   <Project Path="LangScan/LangScan.csproj" />
+  <Project Path="LangScan.IntegrationTests/LangScan.IntegrationTests.csproj" />
 </Solution>

@@ -4,6 +4,7 @@ setlocal
 set "TARGET_DIR=LangScan"
 set "SECRETS_ENV=.secrets.env"
 set "CMD_RUN=dotnet run --project %TARGET_DIR%"
+set "TEST_DIR=LangScan.IntegrationTests"
 
 :menu
 cls
@@ -11,7 +12,7 @@ echo.
 echo  --- APP RUNNER ---
 echo.
 echo  1. Run application
-echo  2. Run application (--run-it-tests)
+echo  2. Run integration tests (requires Docker)
 echo  3. Create secrets template
 echo  0. Exit
 echo.
@@ -34,7 +35,7 @@ goto finish
 
 :run_it_tests
 echo.
-%CMD_RUN% -- --run-it-tests
+dotnet test --project %TEST_DIR%
 goto finish
 
 :create_secrets_template

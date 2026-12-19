@@ -20,14 +20,14 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.LoadAppConfig();
 builder.SetupPostgres();
-builder.AddGoogleJwtAuthentication();
+builder.AddJwtAuthentication();
 
 var srv = builder.Services;
 
 srv.AddEndpointsApiExplorer();
 srv.AddSwaggerGenWithOptions();
 srv.AddHttpClient();
-srv.AddControllers();
+srv.AddControllersWithOptions(builder.Environment);
 srv.AddHttpContextAccessor();
 
 // Infrastructure
@@ -36,7 +36,6 @@ srv.AddHttpContextAccessor();
     srv.AddScoped<IAuthContext, AuthContext>();
     srv.AddScoped<IAiBrain, AiBrain>();
     srv.AddScoped<IRequestRetrySystem, RequestRetrySystem>();
-    srv.AddScoped<IAuthContext, AuthContext>();
 
     srv.AddSingleton<AccountMapper>();
     srv.AddSingleton<PhraseMapper>();
@@ -72,3 +71,5 @@ app.UseAuthorization();
 app.MapControllers();
 
 await app.Start(args);
+
+public partial class Program;

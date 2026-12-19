@@ -13,6 +13,7 @@ public static class SwaggerConfig
         {
             options.SupportNonNullableReferenceTypes();
             options.SchemaFilter<ValidationSchemaFilter>();
+            options.OperationFilter<ThrowsOperationFilter>();
             options.EnableAnnotations();
 
             options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme

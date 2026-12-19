@@ -9,18 +9,13 @@ public static class Startup
 {
     public static async Task Start(this WebApplication app, string[] args)
     {
+        // Used by design-time tools (dotnet ef): build the host, but never start it
         bool isTestRun = args.Contains("--test-run");
-        bool isIntegrationTestRun = args.Contains("--run-it-tests");
 
         if (!isTestRun)
         {
-            if (isIntegrationTestRun)
-            {
-                // TODO: Wait a few seconds, then run integration tests (all on another thread)
-            }
-
             await app.ApplyPostgresMigrationsAsync();
-            app.Run();
+            await app.RunAsync();
         }
     }
 }

@@ -2,4 +2,4 @@
 
 public class LanguageNotFound() : AbortException(
     status: HttpStatus.NOT_FOUND,
-    detail: "Language cannot be found");
+    detail: "Referenced language does not exist");

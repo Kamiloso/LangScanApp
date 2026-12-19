@@ -17,13 +17,21 @@ internal class AuthContext(IHttpContextAccessor httpContextAccessor) : IAuthCont
         }
 
         var emailClaim = user.FindFirst(ClaimTypes.Email) ?? user.FindFirst("email");
+        var verifiedClaim = user.FindFirst("email_verified");
 
         if (string.IsNullOrWhiteSpace(emailClaim?.Value))
         {
             return false;
         }
 
-        email = emailClaim.Value;
+        if (!bool.TryParse(verifiedClaim?.Value, out bool isVerified) || !isVerified)
+        {
+            return false;
+        }
+
+        email = NormalizeEmail(emailClaim.Value);
         return true;
     }
+
+    private static string NormalizeEmail(string email) => email.Trim().ToLowerInvariant();
 }

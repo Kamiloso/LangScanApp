@@ -2,3 +2,10 @@
 .idea/
 .vs/
 .secrets.env
+
+# Build output of every project
+bin/
+obj/
+
+# dotnet test results
+TestResults/
